@@ -1,0 +1,30 @@
+{
+  "name": "gitlab-festa",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Extensao para Chrome e Firefox que toca som e solta confete quando uma issue entra em Closed no board do GitLab.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:watch": "node build.mjs --watch --skip-zip",
+    "clean": "node build.mjs --clean",
+    "dev": "npm run dev:firefox",
+    "dev:chrome": "npm run build:watch",
+    "dev:firefox": "npm run build -- --skip-zip && concurrently -k -n build,firefox -c yellow,cyan \"npm:build:watch\" \"npm:dev:firefox:run\"",
+    "dev:firefox:run": "web-ext run --source-dir dist/firefox",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "chokidar": "^4.0.3",
+    "concurrently": "^9.2.0",
+    "esbuild": "^0.25.6",
+    "eslint": "^9.30.1",
+    "globals": "^16.3.0",
+    "jszip": "^3.10.1",
+    "web-ext": "^10.4.0"
+  }
+}
