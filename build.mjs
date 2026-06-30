@@ -12,6 +12,9 @@ const MANIFESTS_DIR = path.join(SRC_DIR, 'manifests');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PACKAGE_JSON_PATH = path.join(ROOT_DIR, 'package.json');
 const CONTENT_ENTRY = path.join(SRC_DIR, 'content', 'index.js');
+const MEME_ENTRY = path.join(SRC_DIR, 'content', 'meme.js');
+const POPUP_ENTRY = path.join(SRC_DIR, 'popup', 'popup.js');
+const POPUP_HTML_SRC = path.join(SRC_DIR, 'popup', 'popup.html');
 
 const args = new Set(process.argv.slice(2));
 const isWatchMode = args.has('--watch');
@@ -60,6 +63,41 @@ async function copyIcons(targetName) {
   const targetDir = await ensureTargetDir(targetName);
   await rm(path.join(targetDir, 'icons'), { recursive: true, force: true });
   await cp(path.join(SRC_DIR, 'icons'), path.join(targetDir, 'icons'), { recursive: true });
+}
+
+async function copyPopupHtml(targetName) {
+  const targetDir = await ensureTargetDir(targetName);
+  await cp(POPUP_HTML_SRC, path.join(targetDir, 'popup.html'));
+}
+
+async function bundlePopup(targetName) {
+  const targetDir = await ensureTargetDir(targetName);
+
+  await esbuild.build({
+    entryPoints: [POPUP_ENTRY],
+    outfile: path.join(targetDir, 'popup.js'),
+    bundle: true,
+    format: 'iife',
+    platform: 'browser',
+    target: ['chrome109', 'firefox109'],
+    sourcemap: isWatchMode ? 'inline' : false,
+    logLevel: 'silent',
+  });
+}
+
+async function bundleMeme(targetName) {
+  const targetDir = await ensureTargetDir(targetName);
+
+  await esbuild.build({
+    entryPoints: [MEME_ENTRY],
+    outfile: path.join(targetDir, 'meme.js'),
+    bundle: true,
+    format: 'iife',
+    platform: 'browser',
+    target: ['chrome109', 'firefox109'],
+    sourcemap: isWatchMode ? 'inline' : false,
+    logLevel: 'silent',
+  });
 }
 
 async function bundleContent(targetName) {
@@ -120,6 +158,9 @@ async function buildTarget(target, version) {
     writeManifest(target, version),
     copyIcons(target.name),
     bundleContent(target.name),
+    bundleMeme(target.name),
+    copyPopupHtml(target.name),
+    bundlePopup(target.name),
   ]);
 
   await packageTarget(target);

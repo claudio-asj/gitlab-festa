@@ -1,16 +1,44 @@
 {
   "manifest_version": 3,
-  "name": "GitLab Festa do Closed",
-  "description": "Toca um som e solta confete quando um card de issue entra na coluna Closed ou Concluido do board do GitLab.",
-  "permissions": [],
+  "name": "TIC-Extensão",
+  "description": "Extensão do projeto TICDEMOS/SOLTEC: festa no GitLab board e links rápidos.",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Abrir TIC-Extensão"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["tabs"],
   "content_scripts": [
     {
       "matches": [
-        "*://*.gitlab.com/*",
-        "*://gitlab.*/*"
+        "*://*.gitlab.com/*"
       ],
       "js": [
         "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://*.openai.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://copilot.microsoft.com/*",
+        "*://www.perplexity.ai/*"
+      ],
+      "js": [
+        "meme.js"
       ],
       "run_at": "document_idle"
     }

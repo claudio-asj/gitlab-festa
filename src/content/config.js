@@ -1,5 +1,39 @@
 export const CONFIG = {
   targetColumnNames: ['closed', 'concluido', 'done', 'completed', 'finalizado'],
+  projects: [
+    {
+      label: 'Sementes',
+      color: '#16a34a',
+      icon: 'https://gitlab.com/uploads/-/system/group/avatar/135420440/sementes.png',
+      repoA: { label: 'Plugin',    url: 'https://gitlab.com/eita/sementes' },
+      repoB: { label: 'Relatório', url: 'https://gitlab.com/soltec_ufrj/sementes/relatorios-araca-e-alecrim' },
+      board: 'https://gitlab.com/soltec_ufrj/sementes/sementes-ticdemos/-/boards',
+      prod:  null, // URL em produção
+    },
+    {
+      label: 'Roça',
+      color: '#d97706',
+      icon: 'https://gitlab.com/uploads/-/system/group/avatar/135420404/LogoRoca.png',
+      repoA: { label: 'Front', url: 'https://gitlab.com/soltec_ufrj/roca/roca-frontend-public' },
+      repoB: { label: 'Back',  url: 'https://gitlab.com/soltec_ufrj/roca/roca-backend-public' },
+      board: 'https://gitlab.com/soltec_ufrj/roca',
+      prod:  null,
+    },
+    {
+      label: 'Biribá',
+      color: '#7c3aed',
+      icon: '🌳',
+      repoA: { label: 'Front', url: 'https://gitlab.com/soltec_ufrj/biriba/paa-frontend' },
+      repoB: { label: 'Back',  url: 'https://gitlab.com/soltec_ufrj/biriba/paa-backend' },
+      board: 'https://gitlab.com/soltec_ufrj/biriba',
+      prod:  null,
+    },
+  ],
+  globalLinks: [
+    { label: 'SOLTEC GitLab',       url: 'https://gitlab.com/soltec_ufrj' },
+    { label: 'Board geral',          url: 'https://gitlab.com/groups/soltec_ufrj/-/boards' },
+    { label: 'Cesta Agroecológica',  url: 'https://cestaagroecologica.com.br' },
+  ],
   selectors: {
     column: ['[data-testid="board-list"]', '.board-list-component', '.board'],
     title: ['[data-testid="boardlist-title"]', '.board-title', '.board-title-text'],
